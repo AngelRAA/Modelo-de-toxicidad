@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Toxicity Detector</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/toxicity"></script>
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #a8e063, #56ab2f);
+      color: #1b1b1b;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    h1 {
+      text-align: center;
+      margin-top: 60px;
+      color: #fff;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+
+    p.description {
+      text-align: center;
+      color: #e9ffe6;
+      font-size: 1.1em;
+      margin: 10px 60px 30px 60px;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 90%;
+      margin: 0 auto 30px auto;
+      background-color: rgba(255, 255, 255, 0.9);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    th, td {
+      border: 1px solid #d0e6b0;
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #74c365;
+      color: white;
+    }
+
+    .true {
+      color: #d93025;
+      font-weight: bold;
+    }
+
+    .false {
+      color: #2e7d32;
+    }
+
+    input {
+      padding: 10px;
+      font-size: 16px;
+      border: 2px solid #4CAF50;
+      border-radius: 8px;
+      width: 60%;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #2e7d32;
+      background-color: #eaffea;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-left: 10px;
+      background-color: #2e7d32;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #43a047;
+      transform: scale(1.05);
+    }
+
+    .input-container {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+
+    @keyframes rise {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-1200px) scale(1.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Toxicity Detector</h1>
+  <p class="description">
+    Test how artificial intelligence detects toxic language in online conversations.  
+    Type a phrase, and the system will analyze its tone showing whether it’s respectful, neutral, or contains offensive traits.
+  </p>
+
+  <table id="resultsTable">
+    <thead>
+      <tr>
+        <th>Text</th>
+        <th>Identity Attack</th>
+        <th>Insult</th>
+        <th>Obscene</th>
+        <th>Severe Toxicity</th>
+        <th>Sexual Explicit</th>
+        <th>Threat</th>
+        <th>Toxicity</th>
+      </tr>
+    </thead>
+    <tbody id="resultsBody"></tbody>
+  </table>
+
+  <div class="input-container">
+    <input type="text" id="userInput" placeholder="Type your message..." />
+    <button id="classifyBtn">Analyze</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
